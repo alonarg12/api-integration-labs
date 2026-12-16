@@ -1,0 +1,32 @@
+Offline HTTP adapter - Python 3.12.14
+test_conflict (__main__.Contract.test_conflict) ... 127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 201 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 409 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "GET /v1/orders/97487dd0a1e84b8ebeab972d3ebf23ea HTTP/1.1" 200 -
+ok
+test_health (__main__.Contract.test_health) ... 127.0.0.1 - - [16/Dec/2026 13:18:23] "GET /health HTTP/1.1" 200 -
+ok
+test_invalid_quantity (__main__.Contract.test_invalid_quantity) ... 127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 422 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 422 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 422 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 422 -
+ok
+test_missing_key (__main__.Contract.test_missing_key) ... 127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 400 -
+ok
+test_missing_order (__main__.Contract.test_missing_order) ... 127.0.0.1 - - [16/Dec/2026 13:18:23] "GET /v1/orders/47aa8b4ce5fe4ff0b18ead3c54a02eb1 HTTP/1.1" 404 -
+ok
+test_parallel_retries (__main__.Contract.test_parallel_retries) ... 127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 201 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 200 -
+ok
+test_read_back (__main__.Contract.test_read_back) ... 127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 201 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "GET /v1/orders/c60dfbc10ad14268ae78f88a75ad5016 HTTP/1.1" 200 -
+ok
+test_replay (__main__.Contract.test_replay) ... 127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 201 -
+127.0.0.1 - - [16/Dec/2026 13:18:23] "POST /v1/orders HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+OK
