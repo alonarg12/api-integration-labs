@@ -1,0 +1,7 @@
+lab,phase,host_port,passed,total,suite_seconds
+02,baseline,8011,8,8,0.159
+02,baseline,8088,8,8,0.168
+03,recovered,8011,8,8,0.213
+03,recovered,8088,8,8,0.100
+04,reloaded,18088,8,8,0.213
+04,reloaded,18089,8,8,0.194
