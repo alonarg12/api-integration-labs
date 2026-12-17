@@ -1,5 +1,9 @@
 # API integration labs
 
+[![API integration CI](https://github.com/alonarg12/api-integration-labs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alonarg12/api-integration-labs/actions/workflows/ci.yml)
+
+Pull requests targeting main and pushes to main run offline tests and Compose validation before starting the LAB-005 stack. The gateway suite expects a 502 on the deliberately broken route, then verifies a 200 after the repair. Each run generates fresh local credentials.
+
 **Alonso Arguedas Miranda** · [GitHub](https://github.com/alonarg12) · Personal lab · Python 3.12
 
 ## 05 · Diagnosing a Kong 502 behind NGINX
