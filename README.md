@@ -2,6 +2,12 @@
 
 **Alonso Arguedas Miranda** · [GitHub](https://github.com/alonarg12) · Personal lab · Python 3.12
 
+## 05 · Diagnosing a Kong 502 behind NGINX
+
+A healthy orders API served two routes while a third hit a closed port. I traced the failing request through Kong, corrected the service target and verified all 16 checks after replacing only the gateway.
+
+[Incident report](lab005/LAB-005-RCA.md) · [Reproduce the lab](lab005/README.md) · [Recorded results](lab005/evidence.md)
+
 ## Two HTTP 504s, two different causes
 
 | Case | Decisive observation | Recovery |
@@ -62,4 +68,4 @@ After restoring FastAPI at the same address, all eight tests passed through each
 
 Local synthetic data only. There is no authentication, durable storage or key expiry. A lock serializes writes in one process. Restarting loses all orders. Multiple replicas would require shared storage and an atomic uniqueness constraint. The tests cover selected HTTP behavior, not a real network timeout. The offline test output does not certify the container stack.
 
-Future labs will explore Kong, PostgreSQL, RabbitMQ, Prometheus, Grafana and Kubernetes.
+Future labs will explore PostgreSQL, RabbitMQ, Prometheus, Grafana and Kubernetes.
