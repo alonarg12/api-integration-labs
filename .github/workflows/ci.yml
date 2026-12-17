@@ -1,0 +1,77 @@
+name: API integration CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Reject tracked runtime files and local credentials
+        run: |
+          if git ls-files | grep -E '(^|/)(runtime/|\.env$|kong\.json$)|\.(key|pfx|p12)$'; then
+            echo "::error::Remove local credential files from the commit."
+            exit 1
+          fi
+      - name: Compile and test both offline adapters
+        run: |
+          python -m compileall -q .
+          python verify.py
+          python lab005/verify.py
+      - name: Validate Compose manifests
+        run: |
+          for file in compose.yaml lab004/compose.yaml lab005/compose.yaml; do
+            docker compose -f "$file" config --quiet
+          done
+
+  kong:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: lab005
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build and start isolated services
+        run: |
+          python prepare.py
+          docker compose up -d --build --wait --wait-timeout 150
+      - name: Wait for the unauthenticated 401 response
+        run: |
+          for attempt in {1..15}; do
+            status=$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:19088/lab/health || true)
+            if [ "$status" = 401 ]; then exit 0; fi
+            sleep 2
+          done
+          echo "::error::Expected HTTP 401, last status $status"
+          exit 1
+      - name: Check the intentional 502 and consumer quotas
+        run: python gateway_tests.py
+      - name: Repair the port and verify the 200 response
+        run: python recover005.py fix
+      - name: Show service state on failure
+        if: failure()
+        run: docker compose ps -a
+      - name: Remove lab containers and network
+        if: always()
+        run: docker compose down --remove-orphans
